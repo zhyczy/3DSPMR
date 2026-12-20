@@ -34,10 +34,20 @@
     "frame_index": [
      34
     ],
-    "question": "What is the spatial relationship between the purple towels and the toilet?",
-    "answer": "I don't know, there are no blue towels above the toilet, only gray and white ones.",
+    "question": "What is the spatial relationship between the purple towels and the toilet in the bathroom?",
+    "answer": "I don't know, there are no purple towels above the toilet, only gray and white ones.",
     "question_type": "Unanswerable",
     "subtype": "Incorrect Attribute"
+   },
+   {
+    "frame_index": [
+     43,
+     54
+    ],
+    "question": "Where is the lamp in my bedroom?",
+    "answer": "On the nightstand beside the bed, next to the bathroom door.",
+    "question_type": "Object Location",
+    "subtype": "Object Location"
    }
   ],
   "question_id": "00166-RaYrxWt5pR1_1",

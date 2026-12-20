@@ -37,6 +37,13 @@
     "answer": "Bananas and apples.",
     "question_type": "Object Recogniztion",
     "subtype": "Object Recogniztion"
+   },
+   {
+    "frame_index": 34,
+    "question": "Where did I set up my Christmas tree in the living room?",
+    "answer": "I don't know, there is no Christmas tree in the apartment.",
+    "question_type": "Unanswerable",
+    "subtype": "Object Not Present in the indoor environment, global"
    }
   ],
   "question_id": "00255-NGyoyh91xXJ_1",

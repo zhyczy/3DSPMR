@@ -40,6 +40,16 @@
     "answer": "I don't know, that's the wrong attribute—the coffee table is rectangular, not round.",
     "question_type": "Unanswerable",
     "subtype": "Incorrect Attribute"
+   },
+   {
+    "frame_index": [
+     43,
+     54
+    ],
+    "question": "Where is the lamp in my bedroom?",
+    "answer": "I don't know, there is no bedroom in the apartment.",
+    "question_type": "Unanswerable",
+    "subtype": "Room Not Present in the indoor environment"
    }
   ],
   "question_id": "00164-XfUxBGTFQQb_1",

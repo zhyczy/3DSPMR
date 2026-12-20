@@ -35,37 +35,14 @@ multi-modal navigation, with both feasible and infeasible objectives.
 
 - **2026-09** — Accepted to **NeurIPS 2026**. 🎉🎉🎉
 - **2026-09** — Code release in preparation; this repository is being organized and will be updated shortly.
+- **2026-12** — The **full SEER-Bench EMN annotations** (60 scenes) are released under [`data/SEER_EMN/`](data/SEER_EMN/).
 - **2026-09** — The **full SEER-Bench EQA annotations** (60 scenes) are released under [`data/SEER_EQA/`](data/SEER_EQA/).
-- **2026-05** — A subset of the SEER-Bench EMN annotations is available under [`data/`](data/).
 
-## Abstract
+## Outline
 
-Embodied agents are expected to assist humans by actively exploring unknown environments and reasoning
-about spatial contexts. When deployed in real life, agents often face **sequential tasks** where each new
-task follows the completion of the previous one and may include **infeasible objectives**, such as searching
-for non-existent objects. However, most existing research focuses on isolated goals, overlooking the core
-challenge of sequential tasks: the ability to reuse spatial knowledge accumulated from previous explorations
-to guide subsequent reasoning and exploration. In this work, we investigate this underexplored yet
-practically significant embodied AI challenge. Specifically, we propose **3DSPMR**, a 3D SPatial Memory
-Reasoning framework that utilizes Field-of-View (FoV) coverage as an explicit geometric prior. By integrating
-FoV-based constraints, 3DSPMR significantly enhances an agent's memory, reasoning, and exploration
-capabilities across sequential tasks. To facilitate research in this area, we further introduce **SEER-Bench**,
-a novel Sequential Embodied Exploration and Reasoning Benchmark that spans two foundational tasks:
-Embodied Question Answering (EQA) and Embodied Multi-modal Navigation (EMN). SEER-Bench uniquely
-incorporates both feasible and infeasible tasks to provide a rigorous and comprehensive evaluation of agent
-performance. Extensive experiments verify that 3DSPMR achieves substantial performance gains on both
-sequential EQA and EMN tasks.
-
-## Method
-
-3DSPMR consists of three components:
-
-| Component | What it does |
-|---|---|
-| **Unified Spatial Memory** | Selectively stores raw observations into one structured representation that combines global relational cues (3D scene graph), local visual cues (keyframes), and geometric cues (cumulative FoV coverage map), so the memory stays sparse but reusable across tasks. |
-| **Geo-Reasoning** | Runs MLLM inference over the memory, then validates the prediction *post hoc* against FoV coverage: an answer is accepted only if the task-relevant rooms are covered beyond a threshold; otherwise exploration is triggered. This model-agnostic geometric check replaces model-based confidence heuristics, which are poorly calibrated. |
-| **Geo-Sem Exploration** | Scores frontier candidates by combining task-driven visual semantics with a geometric incentive — the amount of unknown area falling inside the FoV projected ahead of each frontier — so the agent breaks semantic ties toward genuinely informative regions. |
-
+- Real deployments face **sequential tasks**: each new task follows the previous one, and some are **infeasible** (e.g., the object does not exist).
+- Existing agents reset memory per goal or keep redundant/incomplete cues, answer prematurely from partial views, and re-explore endlessly on infeasible tasks.
+- **Key idea:** use Field-of-View (FoV) coverage as an explicit geometric prior for memory, reasoning, and exploration.
 
 ## Repository status
 
@@ -75,7 +52,7 @@ Code is being cleaned up for release. Planned contents:
 3DSPMR/
 ├── data/                 # SEER-Bench annotations
 │   ├── SEER_EQA/         # full EQA track, one file per HM3DSem scene
-│   └── SEER_EMN/v1/      # EMN subset, one file per HM3DSem scene
+│   └── SEER_EMN/         # full EMN track, one file per HM3DSem scene
 ├── fig/                  # figures used in this README
 ├── 3dspmr/               # TODO: unified spatial memory, Geo-Reasoning, Geo-Sem exploration
 ├── configs/              # TODO: scene lists, backbone / hyper-parameter configs
@@ -85,7 +62,7 @@ Code is being cleaned up for release. Planned contents:
 | Item | Status |
 |---|---|
 | SEER-Bench EQA annotations (full, 60 scenes) | ✅ [`data/SEER_EQA/`](data/SEER_EQA/) |
-| SEER-Bench EMN annotations (full, 60 scenes) | 🚧 to be released |
+| SEER-Bench EMN annotations (full, 60 scenes) | ✅ [`data/SEER_EMN/`](data/SEER_EMN/) |
 | 3DSPMR implementation | 🚧 to be released |
 
 
@@ -93,10 +70,9 @@ Code is being cleaned up for release. Planned contents:
 
 ### EQA — `data/SEER_EQA/<scene>.json`
 
-The full SEER-Bench EQA annotations: **60 HM3DSem scenes, 550 questions**. Each file holds the episodes of one
-scene, as a list; each entry is one episode, and most scenes carry two episodes with different start poses and
-different question chains. An episode chains **2&ndash;10 questions**; the entry below is one such episode,
-shown with a chain of five purely as an example:
+The full SEER-Bench EQA annotations cover **60 HM3DSem scenes, 110 episodes and 554 questions**.
+Each scene file contains one or two episodes. Each episode starts from a specified pose and
+contains a sequence of five or six questions. The example below shows the structure of one episode.
 
 ```jsonc
 {
@@ -104,7 +80,7 @@ shown with a chain of five purely as an example:
   "episode_history": "00009-vLpv2VX547B",    // HM3DSem scene
   "position":        [-1.66593, 0.0101, -1.71676],   // agent start position (Habitat world frame)
   "rotation":        [0.0, 0.60448, 0.0, 0.79662],   // agent start rotation (quaternion)
-  "QA_list": [                                       // 2-10 questions; 5 in this example
+  "QA_list": [                                       // 5 or 6 questions in order
     {
       "question":      "How many brooms are there in the apartment?",
       "answer":        "2",
@@ -117,10 +93,10 @@ shown with a chain of five purely as an example:
 }
 ```
 
-### EMN — `data/SEER_EMN/v1/<scene>.json`
+### EMN — `data/SEER_EMN/<scene>.json`
 
-A released subset of the SEER-Bench EMN annotations, in GOAT-Bench episode format: **12 HM3DSem scenes &times;
-10 episodes = 120 episodes, 897 navigation tasks** (5–10 per episode). Each file holds the episodes of one
+The full SEER-Bench EMN annotations, in GOAT-Bench episode format: **60 HM3DSem scenes, 599 episodes,
+2995 navigation goals** (5 per episode; 1797 feasible, 1198 infeasible). Each file holds the episodes of one
 scene plus the goal-viewpoint table they index into:
 
 ```jsonc
@@ -155,7 +131,14 @@ scene plus the goal-viewpoint table they index into:
 }
 ```
 
-Goal modalities are `object` / `description` / `image` (345 / 268 / 284 tasks). Infeasible tasks carry the reason
+Goal modalities are `object` / `description` / `image`, matching Fig. 10 of the paper:
+
+| | Object | Description | Image | Total |
+|---|---|---|---|---|
+| Feasible | 638 | 593 | 566 | 1797 |
+| Infeasible | 416 | 385 | 397 | 1198 |
+
+Infeasible tasks carry the reason
 they are impossible &mdash; `non_existent_object`, `modified_description` or `different_scene_image`: the object is
 absent, the description does not match any instance, or the goal image comes from another scene.
 
@@ -183,7 +166,3 @@ SEER-Bench is built on [HM3DSem](https://aihabitat.org/datasets/hm3d-semantics/)
 [Habitat](https://aihabitat.org/) simulator. We compare against [3D-Mem](https://github.com/UMass-Embodied-AGI/3D-Mem)
 and the [GOAT-Bench](https://github.com/Ram81/goat-bench) baselines, and thank their authors for releasing
 their code.
-
-## License
-
-🚧 To be added with the code release.

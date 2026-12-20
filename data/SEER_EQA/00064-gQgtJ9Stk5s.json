@@ -42,7 +42,7 @@
    },
    {
     "question": "Where did I set up my Christmas tree in the living room?",
-    "answer": "I don't know, there is no crane in the apartment.",
+    "answer": "I don't know, there is no Christmas tree in the apartment.",
     "question_type": "Unanswerable",
     "subtype": "Object Not Present in the indoor environment"
    }

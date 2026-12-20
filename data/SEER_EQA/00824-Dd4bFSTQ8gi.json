@@ -33,6 +33,13 @@
     "answer": "3",
     "question_type": "Global Counting",
     "subtype": "object counting"
+   },
+   {
+    "frame_index": 37,
+    "question": "What object is beside the turquoise towel on the rack in the bathroom?",
+    "answer": "A toilet paper holder.",
+    "question_type": "Object Recognition",
+    "subtype": "Object Recognition"
    }
   ],
   "question_id": "00824-Dd4bFSTQ8gi_1",
